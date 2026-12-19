@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 )
 
 // ip returns a pointer to n for building CalendarEntry literals.
@@ -28,7 +28,7 @@ func roundTrip(t *testing.T, def *service.Definition) ([]byte, *LaunchdPlist, *s
 }
 
 // assertSameHash fails when the round-tripped definition hashes
-// differently from the desired one (docs/adr/0045).
+// differently from the desired one (docs/adr/0001).
 func assertSameHash(t *testing.T, want, got *service.Definition) {
 	t.Helper()
 	wantHash, err := want.Hash()

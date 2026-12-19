@@ -1,0 +1,26 @@
+# t-man
+
+> t-man is an idempotent service manager for macOS, built on launchd. One `t-man add` command declares a user agent or a system daemon. t-man writes the plist, loads it, and changes it again only when the definition changes.
+
+t-man is one Go module, `github.com/mad01/t-man`, under the MIT license. It is a single CLI with no config file and no state file: each service's definition and hash live in its launchd plist. Builds target darwin/arm64 only. The CLI prints its agent-facing docs with `t-man docs`.
+
+## Docs
+
+- [README](https://raw.githubusercontent.com/mad01/t-man/main/README.md): what t-man does, every command and flag, and how to install it
+- [Operating](https://raw.githubusercontent.com/mad01/t-man/main/operating.md): how t-man runs, where its plists and logs live, its failure modes and the first moves when it breaks
+- [Config](https://raw.githubusercontent.com/mad01/t-man/main/config.md): the flags that define a service and the metadata t-man keeps in the plist
+- [Why](https://raw.githubusercontent.com/mad01/t-man/main/why.md): the problem with raw launchd management that t-man solves
+- [Agents and daemons](https://raw.githubusercontent.com/mad01/t-man/main/docs/agents-and-daemons.md): the two kinds of launchd service and when to use each
+- [Troubleshooting](https://raw.githubusercontent.com/mad01/t-man/main/docs/troubleshooting.md): a service that will not stay up, empty logs, a change that did nothing, and a stuck service
+- [Security](https://raw.githubusercontent.com/mad01/t-man/main/SECURITY.md): what counts as a security issue and how to report one
+- [Changelog](https://raw.githubusercontent.com/mad01/t-man/main/CHANGELOG.md): what changed in each release
+
+## Working on t-man
+
+- [Architecture overview](https://raw.githubusercontent.com/mad01/t-man/main/architecture.md): the parts of t-man and what each one owns
+- [Architecture in depth](https://raw.githubusercontent.com/mad01/t-man/main/docs/architecture.md): how an `add` command becomes a running launchd service, layer by layer
+- [Working on t-man](https://raw.githubusercontent.com/mad01/t-man/main/docs/working-on-t-man.md): build, run, test and debug from source
+- [Releasing](https://raw.githubusercontent.com/mad01/t-man/main/docs/releasing.md): how a release is cut, and how to verify a download with cosign
+- [Decision 0001](https://raw.githubusercontent.com/mad01/t-man/main/docs/adr/0001-reconcile-round-trips-the-plist.md): every field of a service definition must round-trip through the plist
+- [Agent instructions](https://raw.githubusercontent.com/mad01/t-man/main/CLAUDE.md): the rules and gotchas for a coding agent that changes this repo
+- [ralph recipe](https://raw.githubusercontent.com/mad01/t-man/main/recipes/t-man/CLAUDE.md): how a machine installs t-man through a ralph recipe source

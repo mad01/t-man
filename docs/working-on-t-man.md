@@ -5,30 +5,31 @@ How to build, run, test, and debug t-man from source.
 ## Build and install
 
 ```bash
-git clone https://github.com/mad01/thismoon.git
-cd thismoon/tools/t-man
+git clone https://github.com/mad01/t-man.git
+cd t-man
 
-make build      # → ./t-man in this directory
+make build      # → ./t-man at the repo root
 make install    # build, then copy to ~/code/bin and re-sign on macOS
 ```
 
 A few things worth knowing:
 
-- `make build` writes the binary to **this directory** as `./t-man`, not to a
+- `make build` writes the binary to **the repo root** as `./t-man`, not to a
   `bin/` directory. `.gitignore` excludes `/t-man`.
 - `make install` copies the binary to `~/code/bin`. On macOS it then strips
   extended attributes and re-signs the binary — with the "mad01 Local Signing"
   identity when present, ad-hoc otherwise. This is required on recent macOS: a
   plain `cp` of a linker-signed Go binary gets killed on launch otherwise.
-- The build stamps the build metadata. `make build` includes
-  `../../buildinfo.mk`, which passes `-ldflags` for the four
-  `github.com/mad01/thismoon/buildinfo` variables: the short sha, the full
-  commit, the newest `t-man/v*` tag, and the UTC build time. `t-man version`
-  prints the short sha as a bare token; `t-man version -o json` prints all
-  four as `{version, commit, tag, build_time}`. A `go build` with no ldflags
-  still reports something: buildinfo falls back to the toolchain's vcs stamps.
+- The build stamps the build metadata. The Makefile passes `-ldflags` for
+  the four `github.com/mad01/t-man/internal/buildinfo` variables: the short
+  sha, the full commit, the newest `v*` tag, and the UTC build time.
+  `t-man version` prints the short sha as a bare token; `t-man version -o json`
+  prints all four as `{version, commit, tag, build_time}`. A `go build` with
+  no ldflags still reports something: buildinfo falls back to the
+  toolchain's vcs stamps. A release build sets the version to
+  `vX.Y.Z-<short sha>` (see `docs/releasing.md`).
 
-Requirements: macOS 10.15+ and Go 1.25+.
+Requirements: macOS 10.15+ and Go at the version in `go.mod`.
 
 ## Run locally
 
@@ -122,10 +123,15 @@ to it:
 - New CLI behavior goes in `internal/cli/` and should build a `Definition`,
   not call launchctl.
 - Anything that changes what a service *is* belongs on the `Definition` struct.
-  Add the field, give it a JSON tag, and it automatically joins the hash — so
-  add a test that the hash changes when the field changes.
+  Add the field, give it a JSON tag with `omitempty`, and it joins the hash, so
+  add a test that the hash changes when the field changes. The field must also
+  survive the plist round trip, or every `add` bounces the service
+  (`docs/adr/0001`).
 - Anything launchd-specific (new plist keys, new launchctl verbs) goes in
   `internal/platform/launchd/` behind the `Manager` interface, with a golden
   plist test under `testdata/`.
 
 Add tests for new code, and make sure `make test` is green before opening a PR.
+CI runs the same lint, vet, test, and build on a macOS runner and reports one
+`ci-ok` check. A PR title in conventional-commit form (`fix:`, `feat:`) drives
+the next release; `docs/releasing.md` has the rest.

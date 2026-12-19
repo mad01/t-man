@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/procstat"
+	"github.com/mad01/t-man/internal/procstat"
 )
 
 func TestFormatTopFrame(t *testing.T) {

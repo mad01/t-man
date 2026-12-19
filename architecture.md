@@ -14,7 +14,7 @@ loop lives in `docs/architecture.md`; this file is the component-level map.
 
 ## Structure
 
-Four layers, top to bottom, plus two side Go packages:
+Four layers, top to bottom, plus a few side Go packages:
 
 ```
 cmd/t-man/                 entry point, hands off to internal/cli
@@ -25,7 +25,8 @@ internal/platform/launchd/ plist rendering (howett.net/plist) and the launchctl 
 ```
 
 The reconciler's best-effort event emission to the local events service goes
-through the shared `kit/notify` package rather than a per-tool copy.
+through `internal/notify`. `internal/buildinfo` holds the build metadata, and
+`internal/agentdoc` renders the embedded operating doc.
 
 The CLI layer never calls launchctl directly. `Manager` is an interface and
 the launchctl client takes an injectable command runner, which keeps the core
@@ -67,7 +68,7 @@ t-man itself writes only plists; the services it manages write the log files.
 CLI commands: `add --name N [flags] -- CMD [args]` (idempotent
 create-or-update), `list`, `remove`, `start`/`stop`/`restart`, `status`,
 `logs` (with `--stdout`/`--stderr`/`--source` and `-f`), `logs sandbox`, and
-`version` (bare token, or the shared four-key build metadata object with
+`version` (bare token, or the four-key build metadata object with
 `-o json`). Global flags: `--agent` (default), `--daemon`, `--dryrun`. The
 `add` syntax is CLI-compatible with serviceman, and t-man adopts serviceman
 plists for migration.

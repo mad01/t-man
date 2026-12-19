@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/buildinfo"
+	"github.com/mad01/t-man/internal/buildinfo"
 )
 
 // stubBuildInfo pins the linked-in build metadata for the duration of a test, so

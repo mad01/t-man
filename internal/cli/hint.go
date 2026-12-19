@@ -3,8 +3,8 @@ package cli
 import (
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/kit/agentdoc"
-	tman "github.com/mad01/thismoon/tools/t-man"
+	tman "github.com/mad01/t-man"
+	"github.com/mad01/t-man/internal/agentdoc"
 )
 
 // hintRunE wraps a command's RunE so any error it returns carries the

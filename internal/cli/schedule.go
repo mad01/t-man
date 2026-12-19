@@ -5,9 +5,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/platform/launchd"
-	"github.com/mad01/thismoon/tools/t-man/internal/procstat"
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/platform/launchd"
+	"github.com/mad01/t-man/internal/procstat"
+	"github.com/mad01/t-man/internal/service"
 )
 
 // runTimeLayout is how list and status print a run time.
@@ -26,7 +26,7 @@ type scheduleFlags struct {
 // --calendar both add calendar entries and may be combined; --every is the
 // interval form and excludes them, since a definition takes one trigger kind.
 // The combined calendar is normalized so the same schedule written two ways
-// hashes the same (docs/adr/0045).
+// hashes the same (docs/adr/0001).
 func (f scheduleFlags) apply(def *service.Definition) error {
 	if f.every != "" && (f.clock != "" || len(f.calendar) > 0) {
 		return fmt.Errorf("--every cannot be combined with --schedule or --calendar")

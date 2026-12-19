@@ -1,0 +1,22 @@
+# t-man: platform foundation. Service recipes in other sources depend on
+# packages.t_man, so this recipe must be loaded wherever they are.
+[recipe]
+name = "t-man"
+description = "t-man: idempotent macOS launchd service manager (agents + daemons)"
+wave = 0
+
+# Consumed as a remote recipe: machines point at this repo with a
+# [[recipe_sources]] stanza (name = "t-man"), and ralph caches the checkout
+# under ~/.config/ralph/sources/t-man. Remote recipes cannot use a relative
+# working_dir on packages/builds, so the path below names that cache directly.
+#
+# No service block and no t-man-add hook: t-man is a CLI, not a launchd
+# service. Services launched from its plists keep running when the binary is
+# rebuilt, so there is nothing to restart.
+[packages.t_man]
+source = "local"
+working_dir = "~/.config/ralph/sources/t-man"
+version_check = true
+build = ["make build"]
+install = ["make install"]
+install_paths = ["~/code/bin/t-man"]

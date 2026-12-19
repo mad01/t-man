@@ -4,13 +4,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/kit/agentdoc/agentdoctest"
+	"github.com/mad01/t-man/internal/agentdoc"
+	"github.com/mad01/t-man/internal/agentdoc/agentdoctest"
 )
 
 // TestOperatingDocRenders is the doc-can't-drift gate: the embedded template
-// must render against the component Facts with no leftover placeholders
-// (docs/adr/0009).
+// must render against the component Facts with no leftover placeholders.
+// operating.md ships inside the binary (`t-man docs`) for agents with no
+// checkout, and its paths come from Facts, so doc and code cannot disagree.
 func TestOperatingDocRenders(t *testing.T) {
 	agentdoctest.VerifyOperatingDoc(t, OperatingDoc, Facts())
 }

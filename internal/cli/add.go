@@ -6,10 +6,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	tman "github.com/mad01/thismoon/tools/t-man"
-	"github.com/mad01/thismoon/tools/t-man/internal/platform/launchd"
-	"github.com/mad01/thismoon/tools/t-man/internal/reconcile"
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	tman "github.com/mad01/t-man"
+	"github.com/mad01/t-man/internal/platform/launchd"
+	"github.com/mad01/t-man/internal/reconcile"
+	"github.com/mad01/t-man/internal/service"
 	"github.com/spf13/cobra"
 )
 
@@ -195,7 +195,7 @@ func runAdd(cmd *cobra.Command, args []string) error {
 	}
 
 	// Record the profile digest before the compare, so profile edits
-	// reconcile (docs/adr/0045).
+	// reconcile (docs/adr/0001).
 	if err := def.PopulateSandboxDigest(); err != nil {
 		return fmt.Errorf("invalid sandbox profile: %w", err)
 	}

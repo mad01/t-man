@@ -3,7 +3,7 @@ package cli
 import (
 	"fmt"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/platform/launchd"
+	"github.com/mad01/t-man/internal/platform/launchd"
 	"github.com/spf13/cobra"
 )
 

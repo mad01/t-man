@@ -5,8 +5,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/mad01/thismoon/kit/notify"
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/notify"
+	"github.com/mad01/t-man/internal/service"
 )
 
 // Reconciler implements the reconciliation logic using read-compare-apply pattern

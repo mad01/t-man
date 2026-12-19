@@ -132,7 +132,7 @@ launchd would relaunch the job as soon as it exited.
 ### `version` flags
 
 - `--output` / `-o` (string, default `"text"`): `text` prints the bare
-  version token; `json` prints the shared four-key build metadata object
+  version token; `json` prints the four-key build metadata object
   (`version`, `commit`, `tag`, `build_time`).
 
 ### Generated plist fields (not user-edited)
@@ -158,7 +158,7 @@ input: nothing in this section is meant to be hand-authored.
 - `StandardOutPath` / `StandardErrorPath` (string): the resolved log paths.
 - `TManMetadata.Hash` (string): SHA256 of the JSON-marshalled Definition,
   for a reader of the plist. The idempotency check does not read it: it
-  hashes the definition rebuilt from the plist (docs/adr/0045).
+  hashes the definition rebuilt from the plist (docs/adr/0001).
 - `TManMetadata.ManagedBy` (string): always `t-man`; how `list` and `status`
   recognize a plist as theirs.
 - `TManMetadata.Version` (string): the t-man build that last wrote the
@@ -244,7 +244,7 @@ This writes `~/Library/LaunchAgents/speak-tts.plist`, roughly:
         <key>ManagedBy</key>
         <string>t-man</string>
         <key>Version</key>
-        <string>t-man/v1.4.0</string>
+        <string>v0.8.0-1a2b3c4</string>
         <key>SandboxProfile</key>
         <string>/Users/you/.config/t-man/profiles/speak-tts.sb</string>
         <key>SandboxProfileSHA256</key>

@@ -8,8 +8,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/platform/launchd"
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/platform/launchd"
+	"github.com/mad01/t-man/internal/service"
 )
 
 // ip returns a pointer to n for building CalendarEntry literals.
