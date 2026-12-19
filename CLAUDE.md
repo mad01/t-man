@@ -23,12 +23,18 @@ and adopts serviceman plists for migration.
 
 ```
 cmd/t-man/main.go            entry point → cli.Execute()
-internal/cli/                cobra commands (root, add, list, top, remove, control, logs, version — build metadata from the shared buildinfo package)
+internal/cli/                cobra commands (root, add, list, top, remove, control, logs, version: build metadata from internal/buildinfo)
 internal/service/            Definition struct, Hash(), Manager interface; schedule parsing (schedule.go) and next-run math (nextrun.go)
 internal/platform/launchd/   plist generation, launchctl wrapper, the launchd Manager
 internal/procstat/           PID → RSS/CPU%/uptime via one ps call (launchd-agnostic)
-internal/reconcile/          read-compare-apply reconciler + state comparison; emits events via the shared kit/notify
-Makefile                     part of module github.com/mad01/thismoon (no own go.mod)
+internal/reconcile/          read-compare-apply reconciler + state comparison; emits events via internal/notify
+internal/buildinfo/          build metadata the Makefile and the release workflow inject with -ldflags
+internal/notify/             best-effort event POST to the local events service
+internal/agentdoc/           renders operating.md for `t-man docs` and the error hints
+go.mod                       module github.com/mad01/t-man, its own module
+Makefile                     build, install, test, lint; holds the buildinfo ldflags
+recipes/t-man/               the ralph recipe that builds and installs t-man
+docs/adr/                    decision records; docs/adr/0001 governs the plist round trip
 ```
 
 ## How it works
@@ -62,7 +68,7 @@ verbs only: `load -w`, `unload`, `start`, `stop`, `list`, and
 
 t-man has no `--port` flag of its own. When a service command takes
 `--port N` as one of *its* arguments, that argument lands in the plist's
-`ProgramArguments`. The `status` service in this repo reads each
+`ProgramArguments`. A status service built on t-man reads each
 plist's `ProgramArguments`, and if it finds `--port`, it HTTP-probes the
 service on that port; otherwise it falls back to a launchctl PID check. So
 "give a service a `--port`" is a convention the surrounding tooling relies on,
@@ -71,7 +77,7 @@ not something t-man parses or enforces.
 ## Build / install / test
 
 ```bash
-make build          # → ./t-man  (NOT ./bin/t-man; the binary lands in this directory)
+make build          # → ./t-man  (NOT ./bin/t-man; the binary lands at the repo root)
 make install        # build + copy to ~/code/bin + xattr/codesign on Darwin
 make test           # go test ./... -timeout 30s
 make lint           # golangci-lint run ./...
@@ -79,15 +85,24 @@ make fmt            # golines (100 cols, gofumpt base)
 ```
 
 `make build` injects the build metadata into
-`github.com/mad01/thismoon/buildinfo` via `-ldflags` from `../../buildinfo.mk`:
-the short sha, the full commit, the newest `t-man/v*` tag, and the build time.
+`github.com/mad01/t-man/internal/buildinfo` via the `-ldflags` the Makefile
+sets: the short sha, the full commit, the newest `v*` tag, and the build time.
 `t-man version` prints the bare version token; `t-man version -o json` prints
 the four-key object. The same token is what `GetVersion()` stamps into a
 managed plist's `TManMetadata.Version`.
 
 `make install` builds and copies the binary to `~/code/bin/t-man`, signing
 with the "mad01 Local Signing" identity (ad-hoc fallback). On consuming
-machines ralph builds it via `recipes/t-man/` from the sources cache.
+machines ralph builds it through `recipes/t-man/`, which a machine loads as a
+remote recipe source named `t-man` (see `recipes/t-man/CLAUDE.md`).
+
+## Releases
+
+t-man is its own repo with its own `go.mod`. release-please cuts plain
+`vX.Y.Z` tags from conventional commits on main, and the release workflow
+attaches a signed darwin/arm64 tarball. `docs/releasing.md` has the flow, the
+download check, and the repo settings the workflows need. CI runs on macOS
+only, because t-man drives launchd.
 
 ## Commands
 
@@ -141,9 +156,12 @@ folding (`mon-fri 07:30` for five entries) lives in
   a service can be missing from `list`. Keep those facts there, not here.
 - **No declarative manifest.** t-man builds a `Definition` from `add` flags;
   there is no YAML/JSON service file it reads at runtime. `service-info.yaml`
-  in this directory is catalog metadata, not service config.
-- **`make build` writes to this directory** (`tools/t-man/t-man`), not `bin/`.
+  at the repo root is catalog metadata, not service config.
+- **`make build` writes to the repo root** (`./t-man`), not `bin/`.
   `.gitignore` excludes `/t-man`.
+- **A new `Definition` field must survive the plist round trip** and be
+  tagged `omitempty`, or every `add` bounces every service
+  (docs/adr/0001).
 - **Editing a sandbox `.sb` profile changes the hash.** The profile's content
   digest feeds `Definition.Hash()`, so the next `t-man add` re-renders the
   plist and bounces the service. An unchanged re-add stays a no-op.
@@ -167,16 +185,18 @@ folding (`mon-fri 07:30` for five entries) lives in
 - **t-man only manages plists it recognises**: its own (via `TManMetadata`)
   or serviceman's (via the `Generated for serviceman` marker). It ignores
   unrelated plists in the LaunchAgents/LaunchDaemons directories.
-- **Version probe convention.** `t-man version -o json` returns the shared
+- **Version probe convention.** `t-man version -o json` returns the
   four-key build metadata object (`version`, `commit`, `tag`, `build_time`,
-  every key present and `""` when unknown) from
-  `github.com/mad01/thismoon/buildinfo`, the same shape services serve from
-  `GET /version`. Plain `t-man version` stays a bare token — status parses it
+  every key present and `""` when unknown) from `internal/buildinfo`, the
+  same shape the services it supervises serve from `GET /version`. Plain
+  `t-man version` stays a bare token, because status tools and ralph parse it
   as one. t-man is CLI-only, so it has no `/version` endpoint.
 
 ## See also
 
-- Recipe: `recipes/t-man/recipe.toml` — package build/install only (wave 0, no service block: t-man is the tool other recipes register services *with*, not a service itself). t-man is a platform foundation (docs/adr/0006): every service recipe in this repo hard-depends on `packages.t_man`.
+- Recipe: `recipes/t-man/recipe.toml`: package build/install only (wave 0, no service block: t-man is the tool other recipes register services *with*, not a service itself). Machines load it as a remote recipe source named `t-man`. t-man is a platform foundation: service recipes in other sources hard-depend on `packages.t_man`, so a machine that loads them must load this source too.
+- `docs/adr/`: decision records. `docs/adr/0001`: why every Definition field must survive the plist round trip.
+- `docs/releasing.md`: how a release is cut and verified; repo settings and secrets.
 - `README.md`: user-facing reference and quick start.
 - `docs/architecture.md`: how t-man wraps launchd; the reconcile loop.
 - `docs/agents-and-daemons.md`: agent vs daemon, the one-time daemon setup,

@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 )
 
 // writeProfile creates a temp .sb file and returns its path.
@@ -87,7 +87,7 @@ func TestGeneratePlist_NoSandboxNoWrapping(t *testing.T) {
 }
 
 // TestGeneratePlist_SandboxRoundTrip checks that a sandboxed definition
-// generated into a plist and parsed back hashes the same (docs/adr/0045).
+// generated into a plist and parsed back hashes the same (docs/adr/0001).
 func TestGeneratePlist_SandboxRoundTrip(t *testing.T) {
 	profile := writeProfile(t, `(version 1)(allow default)(deny network*)`)
 

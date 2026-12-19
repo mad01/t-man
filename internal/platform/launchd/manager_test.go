@@ -10,14 +10,14 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 )
 
 // newTestManager returns a Manager confined to a per-test temp plist dir with
 // launchctl stubbed out, so no test can ever touch the real
 // ~/Library/LaunchAgents or the live launchd session. A test that ran
 // Manager.Reconcile against the real home dir once deleted every managed
-// service on the machine (mad01/issues#12) — always use this helper.
+// service on the machine, so always use this helper.
 func newTestManager(t *testing.T) *Manager {
 	t.Helper()
 	return &Manager{

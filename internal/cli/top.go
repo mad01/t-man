@@ -10,8 +10,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/platform/launchd"
-	"github.com/mad01/thismoon/tools/t-man/internal/procstat"
+	"github.com/mad01/t-man/internal/platform/launchd"
+	"github.com/mad01/t-man/internal/procstat"
 	"github.com/spf13/cobra"
 )
 

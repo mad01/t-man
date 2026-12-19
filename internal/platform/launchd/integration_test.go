@@ -7,8 +7,8 @@ import (
 	"reflect"
 	"testing"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/reconcile"
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/reconcile"
+	"github.com/mad01/t-man/internal/service"
 )
 
 func TestIntegration_PlistGenerationAndParsing(t *testing.T) {

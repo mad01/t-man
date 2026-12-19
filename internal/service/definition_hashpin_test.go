@@ -20,7 +20,7 @@ func pinnedDefinition() Definition {
 
 // TestDefinitionHash_UnscheduledIsPinned pins the literal hash of an
 // unscheduled definition. It fails when a new field changes the hash of a
-// definition that leaves it unset (docs/adr/0045).
+// definition that leaves it unset (docs/adr/0001).
 func TestDefinitionHash_UnscheduledIsPinned(t *testing.T) {
 	const want = "94894e4d1e9fb768fc5b5546f176f449297b861c3dffe2200bd3b3eac71be166"
 	def := pinnedDefinition()

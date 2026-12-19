@@ -82,7 +82,7 @@ func TestDefinitionHash_ExtraLogs(t *testing.T) {
 		t.Error("expected different hashes when extra logs differ")
 	}
 
-	// nil and empty map hash the same (docs/adr/0045).
+	// nil and empty map hash the same (docs/adr/0001).
 	withEmpty := base
 	withEmpty.ExtraLogs = map[string]string{}
 	h3, err := withEmpty.Hash()

@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 )
 
 func TestRunStateFor(t *testing.T) {

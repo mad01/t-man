@@ -3,7 +3,7 @@ package launchd
 import (
 	"testing"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 )
 
 func TestPlistRoundTrip_ExtraLogs(t *testing.T) {
@@ -41,7 +41,7 @@ func TestPlistRoundTrip_ExtraLogs(t *testing.T) {
 	}
 
 	// The round-tripped definition hashes the same as the desired one
-	// (docs/adr/0045).
+	// (docs/adr/0001).
 	wantHash, err := def.Hash()
 	if err != nil {
 		t.Fatalf("Hash() error: %v", err)

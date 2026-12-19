@@ -19,8 +19,8 @@ and stays CLI-compatible with, lacks the change detection: t-man exists to
 add true idempotency (hash-based comparison, read-compare-apply) on top of
 the same one-line `add` interface. It is not folded into ralph because it is
 a platform foundation the whole recipe layer stands on. Recipes install and
-restart services through t-man-guarded hooks, and docs/adr/0006 allows hard
-`depends_on` across recipe sources only on the foundations t-man and d-man.
+restart services through t-man-guarded hooks, and a hard `depends_on` across
+recipe sources is allowed only on platform foundations such as t-man.
 A standalone tool keeps that interface identical for recipes, scripts, and a
 human at the terminal.
 
@@ -52,8 +52,8 @@ in `~/Library/LaunchAgents` and `/Library/LaunchDaemons`.
 ## Non-goals
 
 t-man is launchd-only, matching a platform that is macOS through and through
-(docs/adr/0007); there is no cross-platform abstraction waiting behind the
-Manager interface. It does no process supervision of its own: a long-lived
+(releases ship darwin/arm64 only); there is no cross-platform abstraction
+waiting behind the Manager interface. It does no process supervision of its own: a long-lived
 service gets `RunAtLoad` and `KeepAlive` and launchd does the restarting, a
 scheduled job gets a launchd calendar or interval trigger and launchd does
 the firing. It does no

@@ -7,7 +7,7 @@ import (
 
 	"github.com/spf13/cobra"
 
-	"github.com/mad01/thismoon/buildinfo"
+	"github.com/mad01/t-man/internal/buildinfo"
 )
 
 var (

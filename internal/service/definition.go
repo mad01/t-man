@@ -25,7 +25,7 @@ type Definition struct {
 	SandboxProfile string `json:"sandbox_profile,omitempty"`
 	// SandboxProfileSHA256 is the content digest of the profile file when the
 	// definition was built. It is stored in the plist and never re-read at
-	// compare time (docs/adr/0045).
+	// compare time (docs/adr/0001).
 	SandboxProfileSHA256 string `json:"sandbox_profile_sha256,omitempty"`
 	// ExtraLogs maps a source name (e.g. "sandbox") to an additional log file
 	// written for this service outside stdout/stderr — like a sandbox

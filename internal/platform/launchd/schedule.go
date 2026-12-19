@@ -3,7 +3,7 @@ package launchd
 import (
 	"fmt"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 )
 
 // CalendarInterval is one StartCalendarInterval dict as launchd reads it. A
@@ -52,7 +52,7 @@ func calendarToPlist(entries []service.CalendarEntry) CalendarIntervals {
 	return out
 }
 
-// calendarFromPlist is the inverse of calendarToPlist (docs/adr/0045). It
+// calendarFromPlist is the inverse of calendarToPlist (docs/adr/0001). It
 // normalizes on the way in, so a hand-edited plist (Weekday 7, duplicates,
 // another order) reads back and hashes as the canonical form.
 func calendarFromPlist(intervals CalendarIntervals) []service.CalendarEntry {

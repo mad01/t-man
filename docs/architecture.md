@@ -68,7 +68,7 @@ Every `add` runs read-compare-apply (`internal/reconcile/reconciler.go`):
 the bytes. On the next `add`, t-man rebuilds a definition from the installed
 plist, hashes it, and compares that with the hash of the definition you just
 described. The plist also holds a hash under `TManMetadata.Hash`, but the
-compare never reads it (docs/adr/0045).
+compare never reads it (docs/adr/0001).
 
 Because the hash covers every field, any real change (a new env var, a
 different working directory, an edited sandbox profile) flips the hash and

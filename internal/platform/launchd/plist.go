@@ -6,7 +6,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 	"howett.net/plist"
 )
 
@@ -26,7 +26,7 @@ type TManMetadata struct {
 	ManagedBy string `plist:"ManagedBy"`
 	Version   string `plist:"Version"`
 	// The Definition fields with no launchd key, stored here so
-	// plistToDefinition can read them back (docs/adr/0045).
+	// plistToDefinition can read them back (docs/adr/0001).
 	SandboxProfile       string            `plist:"SandboxProfile,omitempty"`
 	SandboxProfileSHA256 string            `plist:"SandboxProfileSHA256,omitempty"`
 	ExtraLogs            map[string]string `plist:"ExtraLogs,omitempty"`
@@ -70,7 +70,7 @@ func GeneratePlist(def *service.Definition, version string) ([]byte, error) {
 	}
 
 	// Record the profile digest before hashing when the caller skipped it,
-	// so the plist stores it (docs/adr/0045).
+	// so the plist stores it (docs/adr/0001).
 	if def.SandboxProfile != "" && def.SandboxProfileSHA256 == "" {
 		if err := def.PopulateSandboxDigest(); err != nil {
 			return nil, fmt.Errorf("failed to digest sandbox profile: %w", err)

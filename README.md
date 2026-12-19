@@ -82,14 +82,21 @@ Each service has two log files:
 ### Requirements
 
 - macOS 10.15 or later
-- Go 1.21+ (for building from source)
+- Go at the version in `go.mod` (for building from source)
+
+### Download a release
+
+Each release on the
+[releases page](https://github.com/mad01/t-man/releases) carries
+`t-man_vX.Y.Z_darwin_arm64.tar.gz`, `checksums.txt`, and a cosign signature
+over the checksums. [`docs/releasing.md`](docs/releasing.md) shows how to
+verify a download.
 
 ### Build from source
 
 ```bash
-# Clone the monorepo
-git clone https://github.com/mad01/thismoon.git
-cd thismoon/tools/t-man
+git clone https://github.com/mad01/t-man.git
+cd t-man
 
 # Build the binary
 make build
@@ -98,9 +105,13 @@ make build
 make install
 ```
 
-`make build` writes the binary to this directory as `./t-man`. `make install`
+`make build` writes the binary to the repo root as `./t-man`. `make install`
 copies it to `~/code/bin` and re-signs it on macOS, which recent macOS
 releases require for a copied Go binary to launch.
+
+On a machine managed by ralph, the recipe in `recipes/t-man/` builds and
+installs t-man. Load it as a remote recipe source named `t-man`; the recipe's
+`CLAUDE.md` shows the stanza.
 
 ### Manual build
 
@@ -766,7 +777,7 @@ Contributions are welcome! Please:
 
 ## License
 
-BSD 3-Clause License - see the LICENSE file at the repository root
+MIT License. See [LICENSE](LICENSE).
 
 ## Acknowledgments
 
@@ -778,5 +789,5 @@ BSD 3-Clause License - see the LICENSE file at the repository root
 
 - [architecture](architecture.md): internal structure and data flow
 - [operating](operating.md): runtime behavior, failure modes, first moves
-- [why](why.md): why this component exists
+- [why](why.md): why t-man exists
 - [config](config.md): configuration reference

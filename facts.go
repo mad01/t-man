@@ -1,8 +1,8 @@
 package tman
 
 import (
-	"github.com/mad01/thismoon/kit/agentdoc"
-	"github.com/mad01/thismoon/tools/t-man/internal/platform/launchd"
+	"github.com/mad01/t-man/internal/agentdoc"
+	"github.com/mad01/t-man/internal/platform/launchd"
 )
 
 // UserLogsDir is the home-relative directory holding per-service log
@@ -11,8 +11,8 @@ import (
 const UserLogsDir = "Library/Logs"
 
 // Facts returns the mechanical facts rendered into OperatingDoc and error
-// hints. BaseURL stays empty: t-man is a CLI over launchd, with no backing
-// service and no MCP server.
+// hints. t-man is a CLI over launchd, with no backing service and no MCP
+// server, so there is no base URL among them.
 func Facts() agentdoc.Facts {
 	return agentdoc.Facts{
 		Name:      "t-man",

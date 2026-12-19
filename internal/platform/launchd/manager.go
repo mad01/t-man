@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strconv"
 
-	"github.com/mad01/thismoon/tools/t-man/internal/service"
+	"github.com/mad01/t-man/internal/service"
 )
 
 const (
@@ -394,7 +394,7 @@ func (m *Manager) RunningPIDs(ctx context.Context) (map[string]int, error) {
 
 func (m *Manager) plistToDefinition(plist *LaunchdPlist) *service.Definition {
 	// For a sandboxed service, strip the sandbox-exec prefix GeneratePlist
-	// adds, so Command and Args read back as written (docs/adr/0045).
+	// adds, so Command and Args read back as written (docs/adr/0001).
 	programArgs := plist.ProgramArguments
 	if plist.TManMetadata.SandboxProfile != "" {
 		programArgs = unwrapSandboxArgs(programArgs)
