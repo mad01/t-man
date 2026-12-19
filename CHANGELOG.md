@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.9.0](https://github.com/mad01/t-man/compare/v0.8.0...v0.9.0) (2026-12-19)
+
+
+### Features
+
+* make t-man a stand-alone repo ([#1](https://github.com/mad01/t-man/issues/1)) ([e0d4666](https://github.com/mad01/t-man/commit/e0d4666fa8f6bb33bc594bc7ef53de1b39e9e610))
+
 ## [0.8.0](https://github.com/mad01/thismoon/compare/t-man/v0.7.2...t-man/v0.8.0) (2026-12-12)
 
 
