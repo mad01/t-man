@@ -92,6 +92,17 @@ Each release on the
 over the checksums. [`docs/releasing.md`](docs/releasing.md) shows how to
 verify a download.
 
+### With mise
+
+[mise](https://mise.jdx.dev) installs the released binary, macOS arm64 only:
+
+```bash
+mise use -g github:mad01/t-man
+```
+
+That is all t-man needs: it registers services with the launchd that ships with
+macOS. `mise upgrade` moves it to a newer release.
+
 ### Build from source
 
 ```bash
