@@ -36,8 +36,9 @@ service definition and the record of what was last applied.
   privileges. The flag exists for serviceman compatibility; `--agent=false`
   is another way of asking for daemon mode.
 - `--daemon` (bool, default `false`): operate on system LaunchDaemons in
-  `/Library/LaunchDaemons` instead. Every command needs `sudo` in this mode,
-  not just `add`.
+  `/Library/LaunchDaemons` instead. Every command that touches a service needs
+  `sudo` in this mode, not just `add`. `doctor` runs without it, but then
+  can't say which daemons are loaded.
 
 `--agent` and `--daemon` are one choice spelled two ways, so t-man resolves
 them together rather than treating them as unrelated switches. Passing

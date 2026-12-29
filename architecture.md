@@ -25,8 +25,9 @@ internal/platform/launchd/ plist rendering (howett.net/plist) and the launchctl 
 ```
 
 The reconciler's best-effort event emission to the local events service goes
-through `internal/notify`. `internal/buildinfo` holds the build metadata, and
-`internal/agentdoc` renders the embedded operating doc.
+through `internal/notify`. `internal/buildinfo` holds the build metadata,
+`internal/agentdoc` renders the embedded operating doc, and `internal/doctor`
+runs the checks behind `t-man doctor`.
 
 The CLI layer never calls launchctl directly. `Manager` is an interface and
 the launchctl client takes an injectable command runner, which keeps the core
@@ -56,6 +57,10 @@ through the same Manager, which shells out to the legacy launchctl verbs only:
 `load -w`, `unload`, `start`, `stop`, `list`, and `print gui/<uid>/<label>`
 with a `list` fallback.
 
+`doctor` takes a separate, read-only path. `Manager.Inspect` reads every plist
+in the directory and reports the managed ones it could not use, and
+`Manager.Loaded` runs one `launchctl list`. The checks compare the two.
+
 ## Storage
 
 - `~/Library/LaunchAgents/<label>.plist` (agent mode) or `/Library/LaunchDaemons/<label>.plist` (daemon mode): the generated plist, carrying the `TManMetadata` dict (hash, ManagedBy, version) and a `DO NOT EDIT MANUALLY` marker comment. This plist is the single source of truth; t-man keeps no state elsewhere.
@@ -67,9 +72,9 @@ t-man itself writes only plists; the services it manages write the log files.
 
 CLI commands: `add --name N [flags] -- CMD [args]` (idempotent
 create-or-update), `list`, `remove`, `start`/`stop`/`restart`, `status`,
-`logs` (with `--stdout`/`--stderr`/`--source` and `-f`), `logs sandbox`, and
-`version` (bare token, or the four-key build metadata object with
-`-o json`). Global flags: `--agent` (default), `--daemon`, `--dryrun`. The
+`logs` (with `--stdout`/`--stderr`/`--source` and `-f`), `logs sandbox`,
+`doctor` (read-only checks, exit 1 on a finding), `docs`, and `version` (bare
+token, or the four-key build metadata object with `-o json`). Global flags: `--agent` (default), `--daemon`, `--dryrun`. The
 `add` syntax is CLI-compatible with serviceman, and t-man adopts serviceman
 plists for migration.
 

@@ -8,7 +8,7 @@ import (
 )
 
 // hintRunE wraps a command's RunE so any error it returns carries the
-// operating-doc pointer exactly once, instead of every return site inside the
+// pointer to `t-man doctor` exactly once, instead of every return site inside the
 // command wrapping its own.
 func hintRunE(run func(*cobra.Command, []string) error) func(*cobra.Command, []string) error {
 	return func(cmd *cobra.Command, args []string) error {

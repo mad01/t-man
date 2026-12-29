@@ -84,7 +84,8 @@ internal/cli/
   add.go                     builds a Definition from flags, resolves the command path
   list.go, control.go        list/ls; start/stop/restart/status
   remove.go, logs.go         remove/rm/delete; logs + the `logs sandbox` subcommand
-  version.go
+  doctor.go                  the read-only checks; sees launchd only through its inspector interface
+  docs.go, version.go
 internal/service/
   definition.go              the Definition struct, Hash(), sandbox digest, validation
   manager.go                 Manager interface
@@ -92,6 +93,7 @@ internal/platform/launchd/
   plist.go                   plist XML generation + the t-man marker/metadata
   launchctl.go               the launchctl command wrapper (injectable runner)
   manager.go                 launchd Manager: create/update/delete, plist<->Definition
+  inspect.go                 what doctor reads: every managed plist, and the loaded jobs
 internal/reconcile/
   reconciler.go              read-compare-apply
   state.go                   CompareStates → create/update/delete/none
