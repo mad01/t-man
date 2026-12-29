@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/mad01/t-man/compare/v0.9.0...v0.10.0) (2026-12-29)
+
+
+### Features
+
+* add t-man doctor ([#7](https://github.com/mad01/t-man/issues/7)) ([398cc23](https://github.com/mad01/t-man/commit/398cc238d24dd72a6c11b8f2d3b3180b81b63f1e))
+
 ## [0.9.0](https://github.com/mad01/t-man/compare/v0.8.0...v0.9.0) (2026-12-19)
 
 
