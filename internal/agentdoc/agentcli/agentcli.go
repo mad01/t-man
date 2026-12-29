@@ -1,14 +1,17 @@
-// Package agentcli builds the cobra `docs` command that prints the embedded
-// operating doc. It lives beside agentdoc so agentdoc itself stays free of the
-// cobra dependency.
+// Package agentcli builds the cobra commands behind t-man's agent-facing
+// surfaces: `docs` printing the embedded operating doc and `doctor` running
+// the internal/doctor checks. It lives beside agentdoc so agentdoc itself
+// stays free of the cobra dependency.
 package agentcli
 
 import (
+	"context"
 	"fmt"
 
 	"github.com/spf13/cobra"
 
 	"github.com/mad01/t-man/internal/agentdoc"
+	"github.com/mad01/t-man/internal/doctor"
 )
 
 // DocsCommand returns the `docs` command: it renders doc (the embedded
@@ -28,6 +31,31 @@ the same defaults the binary runs with, so it cannot drift from the code.`, f.Bi
 			}
 			fmt.Fprint(cmd.OutOrStdout(), out)
 			return nil
+		},
+	}
+}
+
+// DoctorCommand returns the `doctor` command: it runs checks through
+// doctor.Run against f's component. checks is invoked at run time, after
+// flags have resolved, so the checks look at what the other subcommands use.
+func DoctorCommand(
+	f agentdoc.Facts,
+	checks func(ctx context.Context) []doctor.Check,
+) *cobra.Command {
+	return &cobra.Command{
+		Use:   "doctor",
+		Short: fmt.Sprintf("Run %s's diagnostic checks", f.Bin),
+		Long: fmt.Sprintf(`Run %s's self-checks, one line per check: "ok" or "FAIL" with the cause.
+It only reads. Exits nonzero when any check fails.`, f.Bin),
+		Args: cobra.NoArgs,
+		// A failing check is a diagnosis, not a usage mistake; keep cobra
+		// from printing help under the report, and from printing the error
+		// a second time before main does.
+		SilenceUsage:  true,
+		SilenceErrors: true,
+		RunE: func(cmd *cobra.Command, _ []string) error {
+			ctx := cmd.Context()
+			return doctor.Run(ctx, cmd.OutOrStdout(), f, checks(ctx))
 		},
 	}
 }

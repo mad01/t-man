@@ -4,6 +4,10 @@ Most problems with a t-man service are launchd problems wearing a t-man hat.
 This page walks through the common ones, starting with t-man's own commands and
 dropping down to `launchctl` when you need more detail.
 
+Run `t-man doctor` first. It reads the plists and launchd's job list, changes
+nothing, and names each service that is down, not loaded, or has a damaged
+plist. For system daemons, use `sudo t-man --daemon doctor`.
+
 ## A service will not stay up
 
 This is the most common failure: you `add` a service, it appears in `list`, but

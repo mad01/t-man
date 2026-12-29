@@ -9,7 +9,7 @@ import (
 )
 
 func TestHintRunE(t *testing.T) {
-	t.Run("wraps the error with the doc pointer exactly once", func(t *testing.T) {
+	t.Run("wraps the error with the doctor pointer exactly once", func(t *testing.T) {
 		sentinel := errors.New("boom")
 		run := hintRunE(func(*cobra.Command, []string) error { return sentinel })
 		err := run(nil, nil)
@@ -19,7 +19,7 @@ func TestHintRunE(t *testing.T) {
 		if !errors.Is(err, sentinel) {
 			t.Errorf("errors.Is(err, sentinel) = false, want true; err = %v", err)
 		}
-		if got, want := strings.Count(err.Error(), "t-man docs"), 1; got != want {
+		if got, want := strings.Count(err.Error(), "t-man doctor"), 1; got != want {
 			t.Errorf("hint appears %d times in %q, want %d", got, err.Error(), want)
 		}
 	})

@@ -80,6 +80,15 @@ func TestHint(t *testing.T) {
 		}
 	})
 
+	t.Run("points at doctor when there is one", func(t *testing.T) {
+		f := splitFacts
+		f.HasDoctor = true
+		want := "connection refused (run 'sample doctor' to diagnose)"
+		if got := Hint(base, f); !errors.Is(got, base) || got.Error() != want {
+			t.Errorf("Hint() = %q, want %q", got, want)
+		}
+	})
+
 	t.Run("unwrap", func(t *testing.T) {
 		got := Hint(base, splitFacts)
 		if errors.Unwrap(got) != base {

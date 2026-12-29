@@ -20,5 +20,6 @@ func Facts() agentdoc.Facts {
 		Purpose:   "declarative manager for macOS launchd services",
 		StorePath: "~/" + launchd.UserLaunchAgentsDir,
 		LogPath:   "~/" + UserLogsDir + "/<name>",
+		HasDoctor: true,
 	}
 }

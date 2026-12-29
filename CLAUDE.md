@@ -23,14 +23,15 @@ and adopts serviceman plists for migration.
 
 ```
 cmd/t-man/main.go            entry point → cli.Execute()
-internal/cli/                cobra commands (root, add, list, top, remove, control, logs, version: build metadata from internal/buildinfo)
+internal/cli/                cobra commands (root, add, list, top, remove, control, logs, doctor, docs, version: build metadata from internal/buildinfo)
 internal/service/            Definition struct, Hash(), Manager interface; schedule parsing (schedule.go) and next-run math (nextrun.go)
-internal/platform/launchd/   plist generation, launchctl wrapper, the launchd Manager
+internal/platform/launchd/   plist generation, launchctl wrapper, the launchd Manager; inspect.go is the read-only view doctor uses
 internal/procstat/           PID → RSS/CPU%/uptime via one ps call (launchd-agnostic)
 internal/reconcile/          read-compare-apply reconciler + state comparison; emits events via internal/notify
 internal/buildinfo/          build metadata the Makefile and the release workflow inject with -ldflags
 internal/notify/             best-effort event POST to the local events service
-internal/agentdoc/           renders operating.md for `t-man docs` and the error hints
+internal/agentdoc/           renders operating.md for `t-man docs` and the error hints; agentcli builds the docs and doctor commands
+internal/doctor/             runs the doctor checks and prints one line per check
 go.mod                       module github.com/mad01/t-man, its own module
 Makefile                     build, install, test, lint; holds the buildinfo ldflags
 recipes/t-man/               the ralph recipe that builds and installs t-man
@@ -118,6 +119,7 @@ only, because t-man drives launchd.
 | `status N` | | Detailed info for one service; a scheduled job also gets its schedule, next run, last run, and last exit code |
 | `logs N` | | Tail stdout + stderr (and named extra logs) |
 | `logs sandbox [N]` | | Collect `sandbox`/`sandbox-*` extra logs across services |
+| `doctor` | | Read-only self-checks, one line each; exits 1 when any fails. Never needs sudo: with `--daemon` and no root, the loaded and running checks print a note |
 | `docs` | | Print the embedded operating doc (runtime debugging for supervised services) |
 | `version [-o json]` | | Print the build SHA, or the full build metadata object |
 
@@ -181,7 +183,10 @@ folding (`mon-fri 07:30` for five entries) lives in
   into one run. Jobs must be idempotent; the README says so to users.
 - **Daemon mode needs root for every command**, not just `add`: `checkSudo()`
   guards `add`, `remove`, `list`, `logs`, and the control commands when
-  `--daemon` is set.
+  `--daemon` is set. `doctor`, `docs` and `version` run without it.
+- **`doctor` cannot change a service.** `internal/cli/doctor.go` sees launchd
+  through its own `inspector` interface, which has only `Inspect` and `Loaded`
+  (one `launchctl list`). Keep any verb that loads, unloads or writes off it.
 - **t-man only manages plists it recognises**: its own (via `TManMetadata`)
   or serviceman's (via the `Generated for serviceman` marker). It ignores
   unrelated plists in the LaunchAgents/LaunchDaemons directories.

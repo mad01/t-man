@@ -23,7 +23,7 @@ service.
 
 The plists are the definitions and the state: {{.StorePath}}/<name>.plist
 for user agents (the default), /Library/LaunchDaemons for --daemon services
-(every daemon command needs sudo). There is no manifest and no separate
+(every daemon command but doctor needs sudo). There is no manifest and no separate
 state file; the hash lives inside the plist under TManMetadata, and t-man
 ignores plists that carry neither its metadata nor serviceman's marker.
 
@@ -36,6 +36,26 @@ named extra log registered at add time (sandbox denial logs by convention:
 `{{.Bin}} logs sandbox`).
 
 ## failure modes
+
+`{{.Bin}} doctor` finds most of the faults below in one pass. It only reads:
+the plists, and one `launchctl list`. What its "FAIL" lines mean:
+
+- launchctl-answers: `launchctl list` failed, so launchd can't be asked.
+- plist-dir-readable: {{.StorePath}} is missing or unreadable. `add` does not
+  create it.
+- plists-parse: a plist t-man manages is damaged, was renamed, or has no
+  command. Remove the file and run the service's `add` again.
+- hashes-read: a plist has no usable hash. The service runs as before.
+- services-loaded: the plist is there but launchd does not know the job.
+- services-running: a long-lived service has no process. Exit code 78 is the
+  wedge described below; for any other code, read the logs.
+- system-daemons: a plist in /Library/LaunchDaemons can't be used, for the
+  same reasons as plists-parse.
+
+A note in brackets is not a failure. "changed since t-man wrote them" means a
+plist no longer matches its recorded hash, most often after a hand edit. The
+state of system daemons takes root to read, so without it they get a note:
+run `sudo {{.Bin}} --daemon doctor`.
 
 A service is down and restart does not fix it: KeepAlive means launchd is
 already relaunching it, so a service that stays down is exiting the moment
@@ -92,10 +112,11 @@ process of its own, so there is no serve-side build to compare against.
 
 ## first moves when a service is down
 
-1. `{{.Bin}} list` to confirm the service exists and read its STATUS
-2. `{{.Bin}} status <name>` for the command, workdir, env, and log paths
-3. `{{.Bin}} logs <name> --stderr` (add -f to follow a crash loop live)
-4. `{{.Bin}} restart <name>` (re-registers the job, so it also clears the
+1. `{{.Bin}} doctor` to see which services are down, not loaded or damaged
+2. `{{.Bin}} list` to confirm the service exists and read its STATUS
+3. `{{.Bin}} status <name>` for the command, workdir, env, and log paths
+4. `{{.Bin}} logs <name> --stderr` (add -f to follow a crash loop live)
+5. `{{.Bin}} restart <name>` (re-registers the job, so it also clears the
    spawn-scheduled wedge above)
-5. Verify the running build: the service's `GET /version` (or its own
+6. Verify the running build: the service's `GET /version` (or its own
    `version` command) should report the freshly installed binary

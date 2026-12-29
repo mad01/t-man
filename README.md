@@ -150,6 +150,12 @@ t-man logs myapp
 
 # Remove service
 t-man remove myapp
+
+# Check launchd, the plists and what should be running
+t-man doctor
+
+# Print the operating doc
+t-man docs
 ```
 
 ### Global flags
@@ -671,6 +677,13 @@ t-man list | grep test
 
 ### Troubleshooting
 
+#### Start with doctor
+
+`t-man doctor` reads the plists and launchd's job list and prints one line per
+check. It changes nothing and needs no sudo. A `FAIL` line names what is wrong
+and, for a service that is down, the command to run next; doctor then exits 1.
+For system daemons, run `sudo t-man --daemon doctor`.
+
 #### Service won't start
 
 1. Check the service exists:
@@ -727,6 +740,7 @@ internal/
   service/              # Service definition and manager interface
   platform/launchd/     # macOS launchd implementation
   reconcile/            # Reconciliation engine
+  doctor/               # Runs the doctor checks
 ```
 
 Key components:
