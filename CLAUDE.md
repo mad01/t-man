@@ -78,12 +78,16 @@ not something t-man parses or enforces.
 ## Build / install / test
 
 ```bash
+make check          # build, test and lint: the gate
 make build          # → ./t-man  (NOT ./bin/t-man; the binary lands at the repo root)
 make install        # build + copy to ~/code/bin + xattr/codesign on Darwin
 make test           # go test ./... -timeout 30s
 make lint           # golangci-lint run ./...
 make fmt            # golines (100 cols, gofumpt base)
 ```
+
+A change is done when `make check` passes after the last edit. Report its last
+lines and its exit code.
 
 `make build` injects the build metadata into
 `github.com/mad01/t-man/internal/buildinfo` via the `-ldflags` the Makefile
