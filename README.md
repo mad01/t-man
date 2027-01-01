@@ -1,6 +1,6 @@
 # t-man
 
-![t-man: a service manager for macOS, on top of launchd. A pixel art alarm clock holds a checked list.](docs/banner.png)
+![t-man: a service manager for macOS, on top of launchd. A hand-drawn style alarm clock holds a checked list.](docs/banner.png)
 
 t-man (task-manager) is an idempotent service manager for macOS that
 provides declarative, hash-based service management through launchd, with
